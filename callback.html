@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla Fleet API callback</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 2em; line-height: 1.6; }
+  code { display: block; word-break: break-all; background: #f0f0f0; padding: 1em; border-radius: 8px; }
+  button { font-size: 1em; padding: 0.5em 1.2em; margin-top: 1em; }
+</style>
+</head>
+<body>
+<h1>認可コード</h1>
+<p>下のコードをコピーして、M1 Maxで <code style="display:inline;padding:0.2em 0.4em">python3 tesla_fleet.py exchange</code> を実行して貼ってください。
+このページはコードを表示するだけで、外部へ送信しません。</p>
+<code id="code">(読み込み中)</code>
+<button id="copy">コードをコピー</button>
+<script>
+  var params = new URLSearchParams(location.search);
+  var code = params.get('code');
+  var el = document.getElementById('code');
+  if (code) {
+    el.textContent = code;
+  } else {
+    el.textContent = 'コードがありません。' + (params.get('error') ? ' error=' + params.get('error') : '');
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    if (code && navigator.clipboard) { navigator.clipboard.writeText(code); this.textContent = 'コピーしました'; }
+  });
+</script>
+</body>
+</html>
